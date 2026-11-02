@@ -92,86 +92,56 @@ function initProjectDetailPage() {
   });
 
   // Prepare up to 4 images for the adaptive collage
-  const baseImages = (project.images || []).slice(0, 4);
-
-  // Build fallback pool of 4 slides so the user can test 1, 2, 3, or 4 image layouts on any project
-  const fullFourPool = [...baseImages];
-  while (fullFourPool.length < 4 && typeof createDummySlide === "function") {
-    const n = fullFourPool.length + 1;
-    fullFourPool.push({
-      src: createDummySlide("DEMO", n, 4, `Additional Hardware View ${n}`, "#10b981", "#06b6d4"),
-      label: `${n}/4 • View ${n}`,
-      caption: `Supplementary engineering view ${n} for layout demonstration`
-    });
-  }
+  const activeImages = (project.images || []).slice(0, 4);
+  const clampedCount = Math.max(1, Math.min(4, activeImages.length));
 
   const collageEl = document.getElementById("project-collage");
   const countBadge = document.getElementById("collage-count-badge");
-  const testButtons = document.querySelectorAll(".collage-test-btn");
 
-  function renderCollage(countToRender) {
-    const clampedCount = Math.max(1, Math.min(4, countToRender));
-    const activeImages = fullFourPool.slice(0, clampedCount);
+  collageEl.className = `project-collage collage-count-${clampedCount}`;
+  collageEl.innerHTML = "";
 
-    collageEl.className = `project-collage collage-count-${clampedCount}`;
-    collageEl.innerHTML = "";
-
-    if (countBadge) {
-      countBadge.textContent = `${clampedCount} ${clampedCount === 1 ? "Image" : "Images"} • Adaptive Collage (Click any image to zoom)`;
-    }
-
-    testButtons.forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.count) === clampedCount);
-    });
-
-    activeImages.forEach((imgObj, idx) => {
-      const figure = document.createElement("figure");
-      figure.className = `collage-item collage-item-${idx + 1}`;
-      figure.tabIndex = 0;
-      figure.setAttribute("role", "button");
-      figure.setAttribute("aria-label", `Zoom image: ${imgObj.caption || imgObj.label || project.title}`);
-
-      const img = document.createElement("img");
-      img.src = imgObj.src;
-      img.alt = imgObj.caption || `${project.title} image ${idx + 1}`;
-      figure.appendChild(img);
-
-      const overlay = document.createElement("figcaption");
-      overlay.className = "collage-caption";
-
-      const tag = document.createElement("span");
-      tag.className = "collage-tag";
-      tag.textContent = imgObj.label || `0${idx + 1} / 0${clampedCount}`;
-
-      const captionText = document.createElement("span");
-      captionText.className = "collage-caption-text";
-      captionText.textContent = imgObj.caption || `${project.title} — Visual ${idx + 1}`;
-
-      overlay.appendChild(tag);
-      overlay.appendChild(captionText);
-      figure.appendChild(overlay);
-
-      figure.addEventListener("click", () => openLightbox(imgObj.src, captionText.textContent));
-      figure.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openLightbox(imgObj.src, captionText.textContent);
-        }
-      });
-
-      collageEl.appendChild(figure);
-    });
+  if (countBadge) {
+    countBadge.textContent = `Project Visuals (${clampedCount} ${clampedCount === 1 ? "Image" : "Images"} • Click any image to enlarge)`;
   }
 
-  // Wire up interactive 1 / 2 / 3 / 4 image collage preview buttons
-  testButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      renderCollage(Number(btn.dataset.count));
-    });
-  });
+  activeImages.forEach((imgObj, idx) => {
+    const figure = document.createElement("figure");
+    figure.className = `collage-item collage-item-${idx + 1}`;
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "button");
+    figure.setAttribute("aria-label", `Zoom image: ${imgObj.caption || imgObj.label || project.title}`);
 
-  // Initial render uses the project's actual image count (1 to 4)
-  renderCollage(baseImages.length || 1);
+    const img = document.createElement("img");
+    img.src = imgObj.src;
+    img.alt = imgObj.caption || `${project.title} image ${idx + 1}`;
+    figure.appendChild(img);
+
+    const overlay = document.createElement("figcaption");
+    overlay.className = "collage-caption";
+
+    const tag = document.createElement("span");
+    tag.className = "collage-tag";
+    tag.textContent = imgObj.label || `0${idx + 1} / 0${clampedCount}`;
+
+    const captionText = document.createElement("span");
+    captionText.className = "collage-caption-text";
+    captionText.textContent = imgObj.caption || `${project.title} — Visual ${idx + 1}`;
+
+    overlay.appendChild(tag);
+    overlay.appendChild(captionText);
+    figure.appendChild(overlay);
+
+    figure.addEventListener("click", () => openLightbox(imgObj.src, captionText.textContent));
+    figure.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(imgObj.src, captionText.textContent);
+      }
+    });
+
+    collageEl.appendChild(figure);
+  });
 
   // Lightbox modal handlers
   const modal = document.getElementById("lightbox-modal");

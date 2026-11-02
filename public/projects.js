@@ -34,6 +34,13 @@ function renderProjects() {
     const actionLink = fragment.querySelector(".project-action-link");
     actionLink.href = detailUrl;
 
+    // Make the entire card clickable to navigate to the project detail view
+    card.style.cursor = "pointer";
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a") || e.target.closest(".carousel-dot")) return;
+      window.location.href = detailUrl;
+    });
+
     fragment.querySelector(".project-description").textContent = project.description;
 
     // Populate up to 4 carousel images
