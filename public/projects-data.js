@@ -384,18 +384,7 @@ window.PROJECTS_DATA = [
       "Abstracts raw I2C register access, two's complement math, and hardware Min/Max peak tracking"
     ],
     "repoUrl": "https://github.com/Pius171/LTC2959-library",
-    "images": [
-      {
-        "src": "assets/projects/ltc2959-library-slide-1.svg",
-        "label": "1/2 • Driver Overview",
-        "caption": "LTC2959 I2C battery gas gauge driver supporting up to 62.6 V, current sensing, and mAh Coulomb counting"
-      },
-      {
-        "src": "assets/projects/ltc2959-library-slide-2.svg",
-        "label": "2/2 • API & Deadband",
-        "caption": "Public C++ API reference and configurable Coulomb counter deadband thresholds (0–80 µV)"
-      }
-    ],
+    "images": [],
     "skills": [
       "C / C++",
       "Arduino Core",
@@ -425,13 +414,13 @@ window.PROJECTS_DATA = [
     "repoUrl": "https://www.hackster.io/pius4109/smart-door-lock-with-esp32-and-blues-notecard-398d9b",
     "images": [
       {
-        "src": "assets/projects/smart-door-lock-blues-slide-1.svg",
-        "label": "1/2 • Dual-Mode Access",
+        "src": "assets/projects/1797774960367-door-lock.png",
+        "label": "1/2 • Smart Door Lock",
         "caption": "ESP32 dual-mode smart door lock combining BLE proximity scanning and Blues Notecard remote control"
       },
       {
-        "src": "assets/projects/smart-door-lock-blues-slide-2.svg",
-        "label": "2/2 • App & Storage",
+        "src": "assets/projects/1797774966488-door-schematics.png",
+        "label": "2/2 • Schematic Diagram",
         "caption": "BLE GATT user enrollment persisted in LittleFS JSON storage paired with a Flutter companion app"
       }
     ],
