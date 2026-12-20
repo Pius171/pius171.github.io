@@ -172,24 +172,14 @@ window.PROJECTS_DATA = [
     "repoUrl": "https://github.com/Pius171/AD4112-STM32-HAL-LIBRARY",
     "images": [
       {
-        "src": "assets/projects/ad4112-channels.png",
-        "label": "1/4 • Channel Mapping",
+        "src": "assets/projects/1797771981942-current-measurement.png",
+        "label": "1/2 • Current Measurement",
         "caption": "AD4112 16-Channel to 8-Setup Architecture & Analog Input Matrix"
       },
       {
-        "src": "assets/projects/ad4112-setup.png",
-        "label": "2/4 • Setup Config",
+        "src": "assets/projects/1797772008391-voltage-measurement-ad4112.png",
+        "label": "2/2 • Voltage Measurment",
         "caption": "Setup Configuration Registers (Reference Selection, Input Buffers, Polarity, Filter & Gain/Offset)"
-      },
-      {
-        "src": "assets/projects/ad4112-spi-mode.png",
-        "label": "3/4 • CubeMX SPI Mode",
-        "caption": "STM32CubeMX Full-Duplex Master SPI Peripheral Configuration"
-      },
-      {
-        "src": "assets/projects/ad4112-spi-params.png",
-        "label": "4/4 • SPI Timing",
-        "caption": "SPI Clock Polarity (CPOL=High) and Phase (CPHA=2 Edge) Configuration for AD4112 Timing"
       }
     ],
     "skills": [
