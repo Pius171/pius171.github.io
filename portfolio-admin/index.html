@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Project Manager | Local Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Studio Header -->
+  <header class="studio-header">
+    <div class="studio-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">pius.ndukwu // Portfolio Admin Studio</span>
+      <span class="local-badge">LOCAL PC TOOL</span>
+    </div>
+
+    <div class="studio-header-actions">
+      <span id="status-indicator" class="status-indicator">All changes saved</span>
+      <a
+        href="/site/projects.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost"
+      >
+        Preview Projects Feed &nearr;
+      </a>
+      <button type="button" id="save-all-btn" class="btn btn-primary">
+        Save to public/projects-data.js
+      </button>
+      <button type="button" id="publish-btn" class="btn btn-accent">
+        Push &amp; Deploy to Firebase
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="studio-layout">
+    <!-- Left Sidebar: Project List & Reordering -->
+    <aside class="studio-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-title-row">
+          <h2>Projects (<span id="project-count">0</span>)</h2>
+          <button type="button" id="add-project-btn" class="btn btn-sm btn-primary">
+            + Add Project
+          </button>
+        </div>
+        <input
+          type="search"
+          id="search-projects-input"
+          class="form-input search-input"
+          placeholder="Search projects..."
+        />
+      </div>
+
+      <ul id="sidebar-project-list" class="sidebar-project-list" aria-label="Portfolio projects">
+        <!-- Populated by app.js -->
+      </ul>
+    </aside>
+
+    <!-- Right Main Panel: Project Editor -->
+    <main class="studio-editor" id="editor-container">
+      <div class="editor-topbar">
+        <div>
+          <span class="eyebrow">// Editing Project</span>
+          <h1 id="editor-heading" class="editor-heading">Select a project</h1>
+        </div>
+        <div class="editor-topbar-actions">
+          <a
+            id="preview-detail-link"
+            href="/site/project.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost btn-sm"
+          >
+            Preview Detail Page &nearr;
+          </a>
+          <button type="button" id="duplicate-project-btn" class="btn btn-ghost btn-sm">
+            Duplicate
+          </button>
+          <button type="button" id="delete-project-btn" class="btn btn-danger btn-sm">
+            Delete Project
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Basic Metadata Card -->
+      <section class="editor-card">
+        <div class="card-header">
+          <h2>1. Basic Information &amp; Card Summary</h2>
+          <span class="card-subtitle">Shown on both the Projects Feed and Project Detail page</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="field-title">Project Title</label>
+            <input
+              type="text"
+              id="field-title"
+              class="form-input"
+              placeholder="e.g. STM32 Biometric Fingerprint Access Control System"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="field-id">URL Slug / Project ID (<code>project.html?id=...</code>)</label>
+            <input
+              type="text"
+              id="field-id"
+              class="form-input mono-input"
+              placeholder="e.g. fingerprint-access-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="field-category">Category / Domain Badge</label>
+            <input
+              type="text"
+              id="field-category"
+              class="form-input"
+              placeholder="e.g. Industrial IoT & Metering"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="field-repo">GitHub Repository or External Link</label>
+            <input
+              type="url"
+              id="field-repo"
+              class="form-input mono-input"
+              placeholder="https://github.com/Pius171/..."
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="field-demo-video">Demo Video URL (Optional — YouTube, Vimeo, or MP4 path; leave blank to hide button)</label>
+          <input
+            type="url"
+            id="field-demo-video"
+            class="form-input mono-input"
+            placeholder="e.g. https://youtu.be/... or assets/projects/demo.mp4"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="field-description">Brief Card Summary (shown on <code>projects.html</code> card)</label>
+          <textarea
+            id="field-description"
+            class="form-textarea"
+            rows="2"
+            placeholder="Concise 2-line summary of the project..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- 2. Pictures & Adaptive Collage Manager (1 to 4 Images Max) -->
+      <section class="editor-card">
+        <div class="card-header">
+          <div>
+            <h2>2. Project Pictures (<span id="images-count-label">0 / 4</span>)</h2>
+            <span class="card-subtitle">
+              Up to 4 images. Used in the auto-scrolling card carousel and adaptive 1–4 image detail collage.
+            </span>
+          </div>
+          <div class="card-header-actions">
+            <label class="btn btn-sm btn-primary upload-btn-label" id="upload-new-image-label">
+              <span>+ Upload Picture from PC</span>
+              <input type="file" id="upload-image-input" accept="image/*" multiple hidden />
+            </label>
+            <button type="button" id="add-empty-image-btn" class="btn btn-sm btn-ghost">
+              + Add Image URL/Path
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Image Slots Editor -->
+        <div id="images-editor-grid" class="images-editor-grid">
+          <!-- Image slot cards rendered by app.js -->
+        </div>
+
+        <!-- Live Adaptive Collage Preview -->
+        <div class="collage-preview-wrapper">
+          <div class="collage-preview-header">
+            <span class="eyebrow">// Live Adaptive Collage Preview</span>
+            <span id="collage-preview-mode" class="mono-note">4-Image Layout</span>
+          </div>
+          <div id="live-collage-preview" class="live-collage-preview">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Detailed Description & Engineering Highlights -->
+      <section class="editor-card">
+        <div class="card-header">
+          <div>
+            <h2>3. Detailed Case Study Description &amp; Highlights</h2>
+            <span class="card-subtitle">
+              Shown to recruiters on <code>project.html?id=...</code>
+            </span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-header">
+            <label>Detailed Description Paragraphs ("What This Project Does")</label>
+            <button type="button" id="add-paragraph-btn" class="btn btn-xs btn-ghost">
+              + Add Paragraph
+            </button>
+          </div>
+          <div id="paragraphs-list" class="dynamic-stack">
+            <!-- Paragraph textareas injected here -->
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-header">
+            <label>Key Engineering Highlights (Bullet Points)</label>
+            <button type="button" id="add-highlight-btn" class="btn btn-xs btn-ghost">
+              + Add Highlight
+            </button>
+          </div>
+          <div id="highlights-list" class="dynamic-stack">
+            <!-- Highlight inputs injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Skills & Tools Used -->
+      <section class="editor-card">
+        <div class="card-header">
+          <div>
+            <h2>4. Skills &amp; Tools Used</h2>
+            <span class="card-subtitle">
+              Click any tag's &times; to remove, type below to add custom skills, or click a quick-add chip.
+            </span>
+          </div>
+        </div>
+
+        <div id="active-skills-container" class="active-skills-container">
+          <!-- Active skill pills -->
+        </div>
+
+        <div class="skill-input-row">
+          <input
+            type="text"
+            id="new-skill-input"
+            class="form-input"
+            placeholder="Type a skill or tool (e.g. ESP-IDF Framework, CAN, EasyEDA) and press Enter..."
+          />
+          <button type="button" id="add-skill-btn" class="btn btn-secondary">
+            + Add Skill
+          </button>
+        </div>
+
+        <div class="quick-skills-box">
+          <span class="quick-skills-title">Quick-Add from Your Core Stack:</span>
+          <div id="quick-skills-list" class="quick-skills-list">
+            <!-- Quick-add buttons rendered by app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

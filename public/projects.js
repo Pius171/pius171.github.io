@@ -27,6 +27,11 @@ function renderProjects() {
     // Populate metadata & links
     fragment.querySelector(".project-category").textContent = project.category;
 
+    const demoBadge = fragment.querySelector(".project-demo-badge");
+    if (demoBadge) {
+      demoBadge.hidden = !(project.demoVideoUrl && project.demoVideoUrl.trim());
+    }
+
     const titleLink = fragment.querySelector(".project-card-link");
     titleLink.textContent = project.title;
     titleLink.href = detailUrl;

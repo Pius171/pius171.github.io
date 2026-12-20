@@ -10,6 +10,45 @@
  *   4. Skills & tools used
  */
 
+function getDemoVideoEmbed(rawUrl) {
+  const url = String(rawUrl || "").trim();
+  if (!url) return null;
+
+  // YouTube (youtu.be/<id>, youtube.com/watch?v=<id>, /shorts/<id>, /embed/<id>)
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  if (ytMatch) {
+    return {
+      type: "iframe",
+      src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`
+    };
+  }
+
+  // Vimeo (vimeo.com/<id>)
+  const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) {
+    return {
+      type: "iframe",
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`
+    };
+  }
+
+  // Direct video file (.mp4, .webm, .ogg, .mov)
+  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+    return {
+      type: "video",
+      src: url
+    };
+  }
+
+  // Fallback: embeddable URL or external link
+  return {
+    type: "external",
+    src: url
+  };
+}
+
 function initProjectDetailPage() {
   const projects = window.PROJECTS_DATA || [];
   if (!projects.length) return;
@@ -50,6 +89,80 @@ function initProjectDetailPage() {
     repoBtn.hidden = false;
   } else {
     repoBtn.hidden = true;
+  }
+
+  // Optional Demo Video button + modal (only shown when project.demoVideoUrl is present)
+  const demoBtn = document.getElementById("detail-demo-btn");
+  const videoModal = document.getElementById("video-modal");
+  const videoModalPlayer = document.getElementById("video-modal-player");
+  const videoModalTitle = document.getElementById("video-modal-title");
+  const videoModalExternal = document.getElementById("video-modal-external");
+  const videoModalClose = document.getElementById("video-modal-close");
+
+  function openVideoModal(rawUrl) {
+    const embed = getDemoVideoEmbed(rawUrl);
+    if (!embed) return;
+    if (embed.type === "external") {
+      window.open(embed.src, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    videoModalPlayer.innerHTML = "";
+    if (embed.type === "iframe") {
+      const iframe = document.createElement("iframe");
+      iframe.src = embed.src;
+      iframe.title = `${project.title} — Demo Video`;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.className = "video-embed-frame";
+      videoModalPlayer.appendChild(iframe);
+    } else if (embed.type === "video") {
+      const video = document.createElement("video");
+      video.src = embed.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = "video-embed-frame";
+      videoModalPlayer.appendChild(video);
+    }
+
+    if (videoModalTitle) {
+      videoModalTitle.textContent = `${project.title} — Demo Video`;
+    }
+    if (videoModalExternal) {
+      videoModalExternal.href = rawUrl;
+    }
+    if (videoModal) {
+      videoModal.hidden = false;
+    }
+  }
+
+  function closeVideoModal() {
+    if (!videoModal) return;
+    videoModal.hidden = true;
+    if (videoModalPlayer) {
+      videoModalPlayer.innerHTML = "";
+    }
+  }
+
+  if (demoBtn) {
+    const demoUrl = (project.demoVideoUrl || "").trim();
+    if (demoUrl) {
+      demoBtn.hidden = false;
+      demoBtn.addEventListener("click", () => openVideoModal(demoUrl));
+    } else {
+      demoBtn.hidden = true;
+    }
+  }
+
+  if (videoModalClose) {
+    videoModalClose.addEventListener("click", closeVideoModal);
+  }
+  if (videoModal) {
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
   }
 
   // Detailed description paragraphs
@@ -172,8 +285,9 @@ function initProjectDetailPage() {
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal && !modal.hidden) {
-      closeLightbox();
+    if (e.key === "Escape") {
+      if (modal && !modal.hidden) closeLightbox();
+      if (videoModal && !videoModal.hidden) closeVideoModal();
     }
   });
 }

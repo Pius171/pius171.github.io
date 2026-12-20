@@ -88,6 +88,17 @@
           <h1 id="detail-title" class="detail-title">Loading Project...</h1>
         </div>
         <div class="detail-header-actions">
+          <button
+            type="button"
+            id="detail-demo-btn"
+            class="btn btn-primary detail-demo-btn"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <span>Watch Demo</span>
+          </button>
           <a
             id="detail-repo-link"
             href="#"
@@ -159,6 +170,26 @@
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="" class="lightbox-img" />
       <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Demo Video Lightbox Modal (only opened when project has a demoVideoUrl) -->
+  <div id="video-modal" class="lightbox-modal" hidden aria-modal="true" role="dialog" aria-label="Project demo video">
+    <button type="button" id="video-modal-close" class="lightbox-close" aria-label="Close demo video">&times;</button>
+    <div class="lightbox-inner video-modal-inner">
+      <div id="video-modal-player" class="video-frame-wrap"></div>
+      <div class="video-modal-footer">
+        <p id="video-modal-title" class="lightbox-caption"></p>
+        <a
+          id="video-modal-external"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="video-external-link"
+        >
+          Open in new tab &nearr;
+        </a>
+      </div>
     </div>
   </div>
 
