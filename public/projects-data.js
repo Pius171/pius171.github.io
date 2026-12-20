@@ -51,15 +51,16 @@ window.PROJECTS_DATA = [
       "Hardware RTC",
       "Flash EEPROM",
       "Schematic & PCB Design"
-    ]
+    ],
+    "demoVideoUrl": "https://youtu.be/TMTetNd9Kzo"
   },
   {
     "id": "iot-energy-meter",
     "title": "Industrial Cellular & RS-485 Modbus RTU IoT Energy Meter",
     "category": "Industrial IoT & Metering",
-    "description": "ESP32-C3 (ESP-IDF & FreeRTOS) industrial smart energy gateway polling Modbus RTU power analyzers over RS-485 and streaming telemetry via Cellular PPPoS & MQTT to ThingsBoard.",
+    "description": "ESP32 (ESP-IDF & FreeRTOS) industrial smart energy gateway polling Modbus RTU power analyzers over RS-485 and streaming telemetry via Cellular PPPoS & MQTT to ThingsBoard.",
     "detailedDescription": [
-      "Engineered an industrial-grade IoT energy metering and telemetry firmware stack on the ESP32-C3 SoC using the native ESP-IDF framework and FreeRTOS. The system interfaces with commercial RS-485 Modbus RTU power meters (including Circuitor Cirwatt B series analyzers) to continuously extract voltage, current, active power, power factor, frequency, and cumulative energy.",
+      "Engineered an industrial-grade IoT energy metering and telemetry firmware stack on the ESP32 SoC using the native ESP-IDF framework and FreeRTOS. The system interfaces with commercial RS-485 Modbus RTU power meters (including Circuitor Cirwatt B series Meters) to continuously extract voltage, current, active power, power factor, frequency, and cumulative energy.",
       "A dedicated core-pinned FreeRTOS task (`modbus_polling_task`) manages deterministic RS-485 framing, CRC validation, and exception decoding (-1 CRC mismatch, -2 slave timeout, -3 Modbus exception) so communication faults are isolated and never corrupt historical telemetry logs.",
       "Cellular backhaul is established using a custom PPPoS (Point-to-Point Protocol over Serial) modem driver (`myPPP`), streaming JSON telemetry and diagnostic error states over MQTT (with offline outbox buffering) to ThingsBoard. Includes a LittleFS-backed local captive web server (`config_server`) for uploading meter register maps and provisioning credentials."
     ],
@@ -67,43 +68,90 @@ window.PROJECTS_DATA = [
       "Dedicated FreeRTOS task architecture separating RS-485 Modbus RTU polling from PPPoS cellular networking",
       "Custom PPPoS cellular modem integration with MQTT outbox persistence for zero data loss during connectivity drops",
       "Dynamic JSON register-map parser supporting multiple commercial industrial sub-meters via LittleFS storage",
-      "Built-in local HTTP configuration portal for field provisioning and diagnostic status monitoring"
+      "Built-in local HTTP configuration portal for field provisioning"
     ],
-    "repoUrl": "https://github.com/Pius171/IoT-Energy-Meter",
+    "repoUrl": "https://github.com/Pius171/My-IoT-Energy-Meter",
     "images": [
       {
-        "src": "assets/projects/iot-energy-meter-slide-1.svg",
-        "label": "1/4 • Architecture",
-        "caption": "End-to-end data flow from industrial RS-485 power analyzers to ThingsBoard Cloud via ESP32-C3"
+        "src": "assets/projects/1797761426451-board-v1.jpeg",
+        "label": "1/4 • Circuit Board V1",
+        "caption": ""
       },
       {
-        "src": "assets/projects/iot-energy-meter-slide-2.svg",
-        "label": "2/4 • Modbus Engine",
-        "caption": "Custom C++ Modbus RTU frame parser isolating CRC/timeout errors from valid energy telemetry"
+        "src": "assets/projects/1797761451821-board-v2.jpeg",
+        "label": "2/4 •Circuit Board V2",
+        "caption": ""
       },
       {
-        "src": "assets/projects/iot-energy-meter-slide-3.svg",
-        "label": "3/4 • Cellular MQTT",
-        "caption": "PPPoS cellular modem state machine and MQTT client with automatic reconnection"
+        "src": "assets/projects/1797761983886-meter.jpeg",
+        "label": "3/4 The Meter",
+        "caption": ""
       },
       {
-        "src": "assets/projects/iot-energy-meter-slide-4.svg",
-        "label": "4/4 • Config Server",
-        "caption": "Embedded HTTP server serving flash_data/index.html for field meter configuration"
+        "src": "assets/projects/1797762303881-dashboard.jpeg",
+        "label": "4/4 • Thingsboard Dashboard",
+        "caption": ""
       }
     ],
     "skills": [
       "ESP-IDF Framework",
       "FreeRTOS",
       "C / C++",
-      "ESP32-C3",
       "Modbus RTU",
       "RS-485",
       "Cellular (PPPoS)",
       "MQTT",
       "ThingsBoard",
-      "LittleFS"
-    ]
+      "LittleFS",
+      "ESP32"
+    ],
+    "demoVideoUrl": "https://youtu.be/DFfmJgfR-Qw"
+  },
+  {
+    "id": "blues-energy-monitor",
+    "title": "Cellular IoT Power Consumption Monitor & Remote Load Cut-Off",
+    "category": "Cellular IoT & Smart Energy",
+    "description": "ESP32 and PZEM-004Tv30 energy monitor paired with a Blues Wireless Cellular Notecard to track real-time power usage, send threshold push notifications, and actuate remote load cut-off.",
+    "detailedDescription": [
+      "Developed a connected AC power monitoring and load-control unit combining an ESP32 microcontroller, a PZEM-004Tv30 power sensor over hardware UART (`Serial2`), and a Blues Wireless Cellular Notecard over I2C (`SDA=19`, `SCL=21`).",
+      "The system continuously measures connected load consumption, reports telemetry packets to Notehub/cloud dashboards, and dispatches instant push notifications when user-defined energy or power thresholds are crossed.",
+      "Equipped with a hardware interrupt attention pin (`ATTN_PIN`) and non-volatile EEPROM state persistence (`EEPROM.read(0)`), the controller can remotely cut off power to high-draw appliances via a switching relay and automatically restore the last valid load state following a mains brownout or power cycle."
+    ],
+    "highlights": [
+      "Real-time AC voltage, current, power, and cumulative kWh sensing via PZEM-004Tv30 over UART",
+      "Global cellular telemetry and inbound command syncing via Blues Wireless Notecard",
+      "Automated threshold alert notifications and remote relay load disconnection",
+      "EEPROM-backed relay state persistence across mains power outages"
+    ],
+    "repoUrl": "https://www.hackster.io/pius4109/energy-monitor-with-blues-notecard-a0599f",
+    "images": [
+      {
+        "src": "assets/projects/1797763587267-energy-montior-image.png",
+        "label": "1/3 • The Hardware",
+        "caption": "Hardware interconnect between ESP32, PZEM-004Tv30 energy module, Blues Cellular Notecard, and load relay"
+      },
+      {
+        "src": "assets/projects/1797763603923-schematic_blues-energy-monitoring_2024-12-28_rtfyxhpph1.png",
+        "label": "2/3 • Schematic Diagram",
+        "caption": ""
+      },
+      {
+        "src": "assets/projects/1797763759122-energy-monitor-blynk.avif",
+        "label": "3/3 • Dashboard on Blynk",
+        "caption": ""
+      }
+    ],
+    "skills": [
+      "C / C++",
+      "ESP32",
+      "Arduino Core",
+      "Cellular (Blues Notecard)",
+      "PZEM-004Tv30",
+      "UART",
+      "I2C",
+      "EEPROM"
+    ],
+    "demoVideoUrl": "https://youtu.be/1m90fkixAHI?si=DltaJerlOkexQKKC"
   },
   {
     "id": "ad4112-stm32-hal-library",
@@ -155,169 +203,6 @@ window.PROJECTS_DATA = [
     ]
   },
   {
-    "id": "esp8266-wifi-extender",
-    "title": "ESP8266 NAPT Wi-Fi Range Extender with Captive Web Portal",
-    "category": "Wireless Networking & Embedded Web",
-    "description": "ESP8266 Wi-Fi NAT range extender featuring an asynchronous web portal for live network scanning, AP credential provisioning, multi-rate LED diagnostic feedback, and factory reset.",
-    "detailedDescription": [
-      "Designed and built a standalone Wi-Fi range extender powered by the ESP8266 using Network Address and Port Translation (NAPT) to bridge dead-zone rooms to an upstream home or office router without requiring serial console configuration.",
-      "To solve the usability limitations of existing bare-bones firmware repeaters, this project integrates an asynchronous embedded web server (`ESPAsyncWebServer` & `ESPAsyncTCP`) at `192.168.4.1` that scans nearby Wi-Fi networks, lets users select an upstream SSID, enter credentials, and customize the repeater's broadcast AP name directly from any phone or laptop browser.",
-      "Implements distinct blink-rate state diagnostics on the onboard status LED (1000 ms blink when unconfigured in captive portal mode, solid ON while negotiating upstream association, and 200 ms fast blink when NAPT routing is active) plus a hardware factory-reset trigger."
-    ],
-    "highlights": [
-      "Full NAPT packet forwarding on ESP8266 with daisy-chain support for multi-hop coverage expansion",
-      "Embedded asynchronous web management UI (`WM.cpp` / `WM.h`) with live Wi-Fi network scanning",
-      "Deterministic 4-state LED blink-rate diagnostic engine for headless troubleshooting",
-      "Pre-compiled NodeMCU binary (`esptool.py` ready) and full Arduino C++ source code"
-    ],
-    "repoUrl": "https://github.com/Pius171/esp8266-wifi-extender",
-    "images": [
-      {
-        "src": "assets/projects/wifi-extender-ui.png",
-        "label": "1/3 • Web Config UI",
-        "caption": "Embedded Captive Portal UI at 192.168.4.1 for scanning Wi-Fi networks and setting AP name"
-      },
-      {
-        "src": "assets/projects/wifi-extender-speed1.png",
-        "label": "2/3 • Upstream Benchmark",
-        "caption": "Baseline router throughput test prior to NAPT repeater hop"
-      },
-      {
-        "src": "assets/projects/wifi-extender-speed2.png",
-        "label": "3/3 • Extender Benchmark",
-        "caption": "Repeater NAPT throughput verification across extended coverage zone"
-      }
-    ],
-    "skills": [
-      "C / C++",
-      "ESP8266",
-      "Arduino Core",
-      "Wi-Fi (NAPT Routing)",
-      "ESPAsyncWebServer",
-      "HTML / CSS",
-      "esptool"
-    ]
-  },
-  {
-    "id": "blues-energy-monitor",
-    "title": "Cellular IoT Power Consumption Monitor & Remote Load Cut-Off",
-    "category": "Cellular IoT & Smart Energy",
-    "description": "ESP32 and PZEM-004Tv30 energy monitor paired with a Blues Wireless Cellular Notecard to track real-time power usage, send threshold push notifications, and actuate remote load cut-off.",
-    "detailedDescription": [
-      "Developed a connected AC power monitoring and load-control unit combining an ESP32 microcontroller, a PZEM-004Tv30 power sensor over hardware UART (`Serial2`), and a Blues Wireless Cellular Notecard over I2C (`SDA=19`, `SCL=21`).",
-      "The system continuously measures connected load consumption, reports telemetry packets to Notehub/cloud dashboards, and dispatches instant push notifications when user-defined energy or power thresholds are crossed.",
-      "Equipped with a hardware interrupt attention pin (`ATTN_PIN`) and non-volatile EEPROM state persistence (`EEPROM.read(0)`), the controller can remotely cut off power to high-draw appliances via a switching relay and automatically restore the last valid load state following a mains brownout or power cycle."
-    ],
-    "highlights": [
-      "Real-time AC voltage, current, power, and cumulative kWh sensing via PZEM-004Tv30 over UART",
-      "Global cellular telemetry and inbound command syncing via Blues Wireless Notecard (eSIM & external SIM support)",
-      "Automated threshold alert notifications and remote relay load disconnection",
-      "EEPROM-backed relay state persistence across mains power outages"
-    ],
-    "repoUrl": "https://github.com/Pius171/Blues-Energy-Monitor",
-    "images": [
-      {
-        "src": "assets/projects/blues-energy-monitor-slide-1.svg",
-        "label": "1/2 • System Architecture",
-        "caption": "Hardware interconnect between ESP32, PZEM-004Tv30 energy module, Blues Cellular Notecard, and load relay"
-      },
-      {
-        "src": "assets/projects/blues-energy-monitor-slide-2.svg",
-        "label": "2/2 • Telemetry & Control",
-        "caption": "Cloud telemetry reporting and remote relay actuation workflow"
-      }
-    ],
-    "skills": [
-      "C / C++",
-      "ESP32",
-      "Arduino Core",
-      "Cellular (Blues Notecard)",
-      "PZEM-004Tv30",
-      "UART",
-      "I2C",
-      "EEPROM"
-    ]
-  },
-  {
-    "id": "esp32-mesh-temperature-monitoring",
-    "title": "ESP32 Self-Healing Mesh Network for Remote Temperature Monitoring",
-    "category": "Wireless Sensor Mesh & Cellular Backhaul",
-    "description": "Array of ESP32 nodes with DS18B20 temperature sensors connected in a self-healing Wi-Fi mesh network where a border-router node aggregates and pushes readings to the cloud via Cellular Notecard.",
-    "detailedDescription": [
-      "Architected a multi-node wireless temperature monitoring network designed for large facilities and cold-chain environments where individual sensor nodes sit far beyond the reach of a single Wi-Fi access point.",
-      "Non-router sensor nodes interface with digital DS18B20 temperature probes and form an autonomous, self-healing multi-hop topology using the `painlessMesh` protocol on port 5555, dynamically routing sensor payloads across peer ESP32 nodes.",
-      "A designated border-router ESP32 node receives broadcasted and routed mesh packets (`receivedCallback`), packages the sender node ID and temperature payload into JSON objects, and syncs them to the cloud over I2C using a Blues Wireless Cellular Notecard."
-    ],
-    "highlights": [
-      "Self-organizing, self-healing ESP32 Wi-Fi mesh topology using `painlessMesh` and cooperative task scheduling",
-      "Dedicated border-router gateway bridging local mesh traffic to cellular cloud backhaul via Blues Notecard",
-      "Hardware override/reset button allowing field sensor nodes to re-bind to a new router dynamically",
-      "Built and structured for multi-target deployment using PlatformIO and Arduino frameworks"
-    ],
-    "repoUrl": "https://github.com/Pius171/ESP32-Mesh-Remote-Temperature-Monitoring",
-    "images": [
-      {
-        "src": "assets/projects/esp32-mesh-temperature-monitoring-slide-1.svg",
-        "label": "1/2 • Mesh Topology",
-        "caption": "Distributed ESP32 + DS18B20 non-router nodes relaying temperature frames across a self-healing mesh"
-      },
-      {
-        "src": "assets/projects/esp32-mesh-temperature-monitoring-slide-2.svg",
-        "label": "2/2 • Border Router",
-        "caption": "Border-router firmware translating incoming mesh broadcasts into cellular `note.add` cloud transactions"
-      }
-    ],
-    "skills": [
-      "C / C++",
-      "ESP32",
-      "Wi-Fi Mesh (painlessMesh)",
-      "Cellular (Blues Notecard)",
-      "DS18B20 (1-Wire)",
-      "I2C",
-      "PlatformIO"
-    ]
-  },
-  {
-    "id": "arduino-water-system-monitor",
-    "title": "Industrial High-Voltage Pump & Reservoir Water Monitoring System",
-    "category": "Industrial Automation & Cloud Telemetry",
-    "description": "ESP32 industrial water plant monitor measuring reservoir volume via ultrasonic sensing, tracking dual high-voltage pump contactors and thermal overload trip states, logging to SD card, and syncing to Arduino Cloud.",
-    "detailedDescription": [
-      "Designed and deployed an ESP32-based industrial water plant monitoring system engineered to supervise a 20m × 20m reservoir and two high-voltage three-phase water pumps.",
-      "The controller continuously computes water volume using an ultrasonic depth sensor (`PIN_TRIG=16`, `PIN_ECHO=17`) while monitoring four isolated auxiliary contact inputs (`GPIO 26, 27, 32, 33`) wired to the Normally Open (NO) contacts of the main pump contactors (`K7`, `K8`) and the fault contacts of the thermal overload relays (`K5`, `K7`).",
-      "Every state transition—whether a pump starts running, stops, or trips due to a thermal overload fault—is timestamped and logged locally to an SPI SD card and synchronized in real time to the Arduino IoT Cloud dashboard, with `WiFiManager` providing captive-portal Wi-Fi provisioning."
-    ],
-    "highlights": [
-      "Interfaces safely with high-voltage motor control panels via contactor NO auxiliary contacts and thermal overload trip relays",
-      "Real-time reservoir volume calculation via ultrasonic level sensing",
-      "Dual-redundant persistence: local SPI SD card data logging + live Arduino IoT Cloud telemetry",
-      "Zero-hardcoding network setup using `WiFiManager` password-protected captive portal"
-    ],
-    "repoUrl": "https://github.com/Pius171/Arduino-Water-System-Monitor",
-    "images": [
-      {
-        "src": "assets/projects/water-monitor-schematic.png",
-        "label": "1/2 • Control Schematic",
-        "caption": "High-voltage pump contactor (K7/K8) and thermal overload relay (K5/K7) monitoring schematic"
-      },
-      {
-        "src": "assets/projects/arduino-water-system-monitor-slide-2.svg",
-        "label": "2/2 • System Pipeline",
-        "caption": "ESP32 firmware pipeline combining ultrasonic volume calculation, contactor fault detection, SD logging, and cloud sync"
-      }
-    ],
-    "skills": [
-      "C / C++",
-      "ESP32",
-      "Arduino Core",
-      "Industrial Motor & Contactor Sensing",
-      "Ultrasonic Sensor",
-      "SPI (SD Card)",
-      "Wi-Fi (WiFiManager)",
-      "Arduino IoT Cloud"
-    ]
-  },
-  {
     "id": "blind-assist",
     "title": "Blind-Assist: Wearable BLE Proximity & Obstacle Alert System",
     "category": "Assistive Hardware & BLE Systems",
@@ -337,19 +222,19 @@ window.PROJECTS_DATA = [
     "repoUrl": "https://github.com/Pius171/Blind-Assist",
     "images": [
       {
-        "src": "assets/projects/blind-assist-libs.png",
-        "label": "1/3 • BLE Beacon Stack",
-        "caption": "ESP32 BLE Server, Advertising UUID, and CD42 Charger Keep-Alive Configuration"
+        "src": "assets/projects/1797763997934-blind-assite-thumbnail.avif",
+        "label": "1/3 • Blind Assist",
+        "caption": ""
       },
       {
-        "src": "assets/projects/blind-assist-rtos.png",
-        "label": "2/3 • FreeRTOS Core Config",
-        "caption": "Single-core FreeRTOS configuration and software timer setup for low-power wearable operation"
+        "src": "assets/projects/1797764312193-alert-node.avif",
+        "label": "2/3 • Alert Node Wiring",
+        "caption": ""
       },
       {
-        "src": "assets/projects/blind-assist-slide-3.svg",
-        "label": "3/3 • Hardware Architecture",
-        "caption": "End-to-end proximity detection workflow between the wearable Beacon, room Nodes, and companion app"
+        "src": "assets/projects/1797764331385-beacon.avif",
+        "label": "3/3 • Beacon Node Wiring",
+        "caption": ""
       }
     ],
     "skills": [
@@ -363,10 +248,93 @@ window.PROJECTS_DATA = [
     ]
   },
   {
+    "id": "esp32-mesh-temperature-monitoring",
+    "title": "ESP32 Self-Healing Mesh Network for Remote Temperature Monitoring",
+    "category": "Wireless Sensor Mesh & Cellular Backhaul",
+    "description": "Array of ESP32 nodes with DS18B20 temperature sensors connected in a self-healing Wi-Fi mesh network where a border-router node aggregates and pushes readings to the cloud via Cellular Notecard.",
+    "detailedDescription": [
+      "Architected a multi-node wireless temperature monitoring network designed for large facilities and cold-chain environments where individual sensor nodes sit far beyond the reach of a single Wi-Fi access point.",
+      "Non-router sensor nodes interface with digital DS18B20 temperature probes and form an autonomous, self-healing multi-hop topology using the `painlessMesh` protocol on port 5555, dynamically routing sensor payloads across peer ESP32 nodes.",
+      "A designated border-router ESP32 node receives broadcasted and routed mesh packets (`receivedCallback`), packages the sender node ID and temperature payload into JSON objects, and syncs them to the cloud over I2C using a Blues Wireless Cellular Notecard."
+    ],
+    "highlights": [
+      "Self-organizing, self-healing ESP32 Wi-Fi mesh topology using `painlessMesh` and cooperative task scheduling",
+      "Dedicated border-router gateway bridging local mesh traffic to cellular cloud backhaul via Blues Notecard",
+      "Hardware override/reset button allowing field sensor nodes to re-bind to a new router dynamically",
+      "Built and structured for multi-target deployment using PlatformIO and Arduino frameworks"
+    ],
+    "repoUrl": "https://www.hackster.io/pius4109/blues-remote-temperature-monitoring-system-using-blynk-iot-9abb14",
+    "images": [
+      {
+        "src": "assets/projects/1797769524601-flat-mesh.png",
+        "label": "1/2 • Mesh Topology",
+        "caption": "Distributed ESP32 + DS18B20 non-router nodes relaying temperature frames across a self-healing mesh"
+      },
+      {
+        "src": "assets/projects/1797769539526-mesh-room.avif",
+        "label": "2/2 • Router",
+        "caption": "Border-router firmware translating incoming mesh broadcasts into cellular `note.add` cloud transactions"
+      }
+    ],
+    "skills": [
+      "C / C++",
+      "ESP32",
+      "Wi-Fi Mesh (painlessMesh)",
+      "Cellular (Blues Notecard)",
+      "DS18B20 (1-Wire)",
+      "I2C",
+      "PlatformIO"
+    ]
+  },
+  {
+    "id": "esp8266-wifi-extender",
+    "title": "ESP8266 NAPT Wi-Fi Range Extender with Captive Web Portal",
+    "category": "Wireless Networking & Embedded Web",
+    "description": "ESP8266 Wi-Fi NAT range extender featuring an asynchronous web portal for live network scanning, AP credential provisioning, multi-rate LED diagnostic feedback, and factory reset.",
+    "detailedDescription": [
+      "Designed and built a standalone Wi-Fi range extender powered by the ESP8266 using Network Address and Port Translation (NAPT) to bridge dead-zone rooms to an upstream home or office router without requiring serial console configuration.",
+      "To solve the usability limitations of existing bare-bones firmware repeaters, this project integrates an asynchronous embedded web server (`ESPAsyncWebServer` & `ESPAsyncTCP`) at `192.168.4.1` that scans nearby Wi-Fi networks, lets users select an upstream SSID, enter credentials, and customize the repeater's broadcast AP name directly from any phone or laptop browser.",
+      "Implements distinct blink-rate state diagnostics on the onboard status LED (1000 ms blink when unconfigured in captive portal mode, solid ON while negotiating upstream association, and 200 ms fast blink when NAPT routing is active) plus a hardware factory-reset trigger."
+    ],
+    "highlights": [
+      "Full NAPT packet forwarding on ESP8266 with daisy-chain support for multi-hop coverage expansion",
+      "Embedded asynchronous web management UI (`WM.cpp` / `WM.h`) with live Wi-Fi network scanning",
+      "Deterministic 4-state LED blink-rate diagnostic engine for headless troubleshooting",
+      "Pre-compiled NodeMCU binary (`esptool.py` ready) and full Arduino C++ source code"
+    ],
+    "repoUrl": "https://github.com/Pius171/esp8266-wifi-extender",
+    "images": [
+      {
+        "src": "assets/projects/1797770512313-extender-thumbnail.png",
+        "label": "1/3 • ESP8266 Wifi extender",
+        "caption": "Embedded Captive Portal UI at 192.168.4.1 for scanning Wi-Fi networks and setting AP name"
+      },
+      {
+        "src": "assets/projects/wifi-extender-speed1.png",
+        "label": "2/3 • Router Speed",
+        "caption": "Baseline router throughput test prior to NAPT repeater hop"
+      },
+      {
+        "src": "assets/projects/wifi-extender-speed2.png",
+        "label": "3/3 • Extender Speed",
+        "caption": "Repeater NAPT throughput verification across extended coverage zone"
+      }
+    ],
+    "skills": [
+      "C / C++",
+      "ESP8266",
+      "Arduino Core",
+      "Wi-Fi (NAPT Routing)",
+      "ESPAsyncWebServer",
+      "HTML / CSS",
+      "esptool"
+    ]
+  },
+  {
     "id": "micropython-onesignal-library",
     "title": "MicroPython & Python OneSignal Messaging SDK Library",
     "category": "Open-Source Embedded Python SDK",
-    "description": "Lightweight MicroPython and Python library for ESP32 and ESP8266 enabling microcontrollers to dispatch OneSignal push notifications, Twilio SMS messages, and HTML emails over HTTPS.",
+    "description": "Lightweight MicroPython and Python library for ESP32 and ESP8266 enabling microcontrollers to dispatch OneSignal push notifications, Twilio SMS messages, and emails.",
     "detailedDescription": [
       "Created an open-source, memory-efficient client library (`Onesignal.py`) compatible with both MicroPython (on resource-constrained ESP32 and ESP8266 microcontrollers) and standard CPython.",
       "The library abstracts OneSignal's REST API into three intuitive classes: `Notifier` (for broadcasting push notifications to user segments or targeting individual devices via unique `player_id`), `SMS_Messenger` (for dispatching transactional SMS text messages via Twilio integration), and `Mailer` (for sending rich HTML emails to segments or specific email addresses).",
@@ -382,18 +350,23 @@ window.PROJECTS_DATA = [
     "images": [
       {
         "src": "assets/projects/onesignal-thonny.png",
-        "label": "1/3 • Thonny IDE Setup",
+        "label": "1/4 • Thonny IDE Setup",
         "caption": "Deploying Onesignal.py directly to an ESP32/ESP8266 MicroPython filesystem via Thonny IDE"
       },
       {
-        "src": "assets/projects/onesignal-save.png",
-        "label": "2/3 • Device Filesystem",
-        "caption": "Saving the library onto the microcontroller's onboard flash storage"
+        "src": "assets/projects/1797770862256-send-text.png",
+        "label": "2/4 • Sending an SMS message",
+        "caption": ""
       },
       {
-        "src": "assets/projects/onesignal-keys.png",
-        "label": "3/3 • API Integration",
-        "caption": "Configuring OneSignal App ID and REST API Keys for push, SMS, and email dispatch"
+        "src": "assets/projects/1797771455220-send-email.png",
+        "label": "3/4 • Sending Emails",
+        "caption": ""
+      },
+      {
+        "src": "assets/projects/1797771455239-send-text.png",
+        "label": "4/4 • Sending Push notifications",
+        "caption": ""
       }
     ],
     "skills": [
@@ -401,41 +374,86 @@ window.PROJECTS_DATA = [
       "Python",
       "ESP32 & ESP8266",
       "HTTP(S) REST APIs",
-      "Wi-Fi",
-      "Open-Source Library Design"
+      "Wi-Fi"
     ]
   },
   {
-    "id": "ventilator",
-    "title": "Automated Resuscitation Bag Emergency Ventilator Controller",
-    "category": "Medical & Mechatronic Control",
-    "description": "Microcontroller-based ventilator controller driving a variable-speed servo actuator to compress a resuscitation bag with configurable stroke angle, speed, and EEPROM-persisted settings via a 16×2 LCD UI.",
+    "id": "ltc2959-library",
+    "title": "LTC2959 Ultra-Low Power Battery Gas Gauge Arduino Library",
+    "category": "Custom Peripheral Drivers",
+    "description": "Published Arduino C++ I2C driver library for the Analog Devices LTC2959 battery gas gauge and Coulomb counter IC, supporting up to 62.6 V monitoring, current sensing, mAh charge accumulation, and min/max peak tracking.",
     "detailedDescription": [
-      "Developed the embedded control firmware and hardware interface for a low-cost mechanical ventilator operating a variable-speed servo actuator (`VarSpeedServo`) that rhythmically compresses a manual resuscitation bag (Ambu bag).",
-      "The user interface features a 16×2 Hitachi HD44780 character LCD and a 4-button tactile keypad (`MENU`, `INCREMENT`, `DECREMENT`, and `SAVE`) allowing clinicians or operators to adjust compression angle (tidal volume) and actuator speed (respiration rate) on the fly.",
-      "Operating parameters are persisted in non-volatile EEPROM memory so the ventilator immediately resumes its calibrated stroke and speed settings following any power interruption."
+      "Developed and published a lightweight, user-friendly C++ Arduino library for interfacing with the Analog Devices LTC2959 ultra-low-power battery gas gauge and Coulomb counter over I2C, available directly through the official Arduino Library Manager.",
+      "The library abstracts low-level 16-bit and 32-bit I2C register transactions, scaling formulas, and two's complement math into a clean API for measuring battery voltage (up to 62.6 V), instantaneous current across an external sense resistor (default 0.250 Ω), internal die temperature, accumulated charge in mAh, and hardware-tracked voltage/current min-max extremes.",
+      "Includes programmable Coulomb counter deadband modes (`NO_DEADBAND`, `LOW_DEADBAND` 20 µV, `MEDIUM_DEADBAND` 40 µV, and `HIGH_DEADBAND` 80 µV) to filter noise in low-current sleep profiles, plus manual charge accumulator reset and cross-platform examples for ESP32, STM32, and AVR boards."
     ],
     "highlights": [
-      "Variable-speed servo motion control (`VarSpeedServo`) governing compression stroke angle and respiration cadence",
-      "Interactive 16×2 LCD menu system with 4-button tactile keypad (`SAVE`, `INCREMENT`, `DECREMENT`, `MENU`)",
-      "Non-volatile EEPROM storage preserving tidal angle and speed parameters across power cycles",
-      "Complete hardware wiring schematic and public-domain embedded C++ source code"
+      "Published on the official Arduino Library Manager with cross-platform support (ESP32, STM32, Uno, Mega)",
+      "Measures supply/battery voltage up to 62.6 V, instantaneous current, internal temperature, and accumulated mAh charge",
+      "Configurable Coulomb counter deadband thresholds (0 µV, 20 µV, 40 µV, 80 µV) and manual ACR reset",
+      "Abstracts raw I2C register access, two's complement math, and hardware Min/Max peak tracking"
     ],
-    "repoUrl": "https://github.com/Pius171/Ventilator",
+    "repoUrl": "https://github.com/Pius171/LTC2959-library",
     "images": [
       {
-        "src": "assets/projects/ventilator-schematic.png",
-        "label": "1/1 • Hardware Schematic",
-        "caption": "Complete circuit schematic showing MCU, 16x2 LCD interface, 4-button control keypad, and servo actuator connections"
+        "src": "assets/projects/ltc2959-library-slide-1.svg",
+        "label": "1/2 • Driver Overview",
+        "caption": "LTC2959 I2C battery gas gauge driver supporting up to 62.6 V, current sensing, and mAh Coulomb counting"
+      },
+      {
+        "src": "assets/projects/ltc2959-library-slide-2.svg",
+        "label": "2/2 • API & Deadband",
+        "caption": "Public C++ API reference and configurable Coulomb counter deadband thresholds (0–80 µV)"
       }
     ],
     "skills": [
       "C / C++",
       "Arduino Core",
-      "Servo Actuator Control",
-      "16x2 Character LCD",
-      "EEPROM",
-      "Embedded UI & Control"
+      "I2C",
+      "LTC2959 Gas Gauge",
+      "Battery Management",
+      "Custom Driver Development",
+      "ESP32 & STM32"
+    ]
+  },
+  {
+    "id": "smart-door-lock-esp32-blues",
+    "title": "Smart Door Lock with ESP32, BLE Proximity & Blues Notecard",
+    "category": "Connected Hardware & Access Control",
+    "description": "Dual-mode IoT smart door lock combining hands-free local BLE proximity unlocking, global cellular/Wi-Fi remote unlocking via Blues Notecard, LittleFS JSON user management, and a Flutter companion app.",
+    "detailedDescription": [
+      "Built an IoT smart door lock powered by an ESP32 and a Blues Wireless Notecard that seamlessly bridges local convenience with global remote access control, documented in full on Hackster.io alongside its open-source firmware and Flutter mobile app.",
+      "For local entry, the ESP32 continuously runs BLE proximity scanning (`BLEScan`) to detect authorized smartphones or wearables broadcasting registered Service UUIDs, automatically actuating the lock output (`GPIO 13`) without needing physical keys. For remote entry, the Blues Notecard communicates over I2C (`SDA=5`, `SCL=4`) with an `ATTN` interrupt pin (`GPIO 23`), allowing owners to unlock the door from anywhere in the world over cellular or Wi-Fi without changing core firmware.",
+      "Authorized device UUIDs are provisioned dynamically over a BLE GATT characteristic, validated via `ArduinoJson`, and persisted in onboard LittleFS flash (`/UUIDS.txt`) so new users can be added or updated from the companion Flutter mobile application without reflashing."
+    ],
+    "highlights": [
+      "Dual unlocking mechanisms: hands-free local BLE proximity detection + global remote unlock via Blues Notecard",
+      "Seamless cellular/Wi-Fi connectivity switching on the Blues Notecard with zero core codebase changes",
+      "Dynamic BLE GATT user provisioning with `ArduinoJson` validation and LittleFS (`/UUIDS.txt`) flash persistence",
+      "Published complete build guide on Hackster.io with companion Flutter mobile application"
+    ],
+    "repoUrl": "https://www.hackster.io/pius4109/smart-door-lock-with-esp32-and-blues-notecard-398d9b",
+    "images": [
+      {
+        "src": "assets/projects/smart-door-lock-blues-slide-1.svg",
+        "label": "1/2 • Dual-Mode Access",
+        "caption": "ESP32 dual-mode smart door lock combining BLE proximity scanning and Blues Notecard remote control"
+      },
+      {
+        "src": "assets/projects/smart-door-lock-blues-slide-2.svg",
+        "label": "2/2 • App & Storage",
+        "caption": "BLE GATT user enrollment persisted in LittleFS JSON storage paired with a Flutter companion app"
+      }
+    ],
+    "skills": [
+      "C / C++",
+      "ESP32",
+      "Arduino Core",
+      "BLE / Bluetooth",
+      "Cellular (Blues Notecard)",
+      "I2C",
+      "LittleFS",
+      "Flutter"
     ]
   }
 ];
